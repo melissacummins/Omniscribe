@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OmniScribe - AI Writing Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              // Map Tailwind colors to CSS variables
+              background: 'var(--bg-page)',
+              surface: 'var(--bg-surface)',
+              'surface-hover': 'var(--bg-surface-hover)',
+              border: 'var(--border-color)',
+              text: {
+                main: 'var(--text-main)',
+                muted: 'var(--text-muted)'
+              },
+              primary: {
+                400: 'var(--primary-400)',
+                500: 'var(--primary-500)',
+                600: 'var(--primary-600)',
+                900: 'var(--primary-900)',
+              }
+            },
+            fontFamily: {
+              serif: ['Merriweather', 'serif'],
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+      /* Theme Definitions */
+      :root {
+        /* Default Dark */
+        --bg-page: #020617; /* slate-950 */
+        --bg-surface: #0f172a; /* slate-900 */
+        --bg-surface-hover: #1e293b; /* slate-800 */
+        --border-color: #1e293b;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --primary-400: #38bdf8;
+        --primary-500: #0ea5e9;
+        --primary-600: #0284c7;
+        --primary-900: #0c4a6e;
+      }
+
+      body.theme-light {
+        --bg-page: #f8fafc; /* slate-50 */
+        --bg-surface: #ffffff;
+        --bg-surface-hover: #f1f5f9; /* slate-100 */
+        --border-color: #e2e8f0;
+        --text-main: #0f172a;
+        --text-muted: #64748b;
+        --primary-400: #38bdf8;
+        --primary-500: #0ea5e9;
+        --primary-600: #0284c7;
+        --primary-900: #e0f2fe;
+      }
+
+      body.theme-cherry {
+        --bg-page: #fff1f2; /* rose-50 */
+        --bg-surface: #ffffff;
+        --bg-surface-hover: #ffe4e6; /* rose-100 */
+        --border-color: #fecdd3;
+        --text-main: #881337;
+        --text-muted: #be123c;
+        --primary-400: #fb7185;
+        --primary-500: #f43f5e;
+        --primary-600: #e11d48;
+        --primary-900: #ffe4e6;
+      }
+
+      body.theme-galaxy {
+        --bg-page: #1e1b4b; /* indigo-950 */
+        --bg-surface: #312e81; /* indigo-900 */
+        --bg-surface-hover: #3730a3; /* indigo-800 */
+        --border-color: #4338ca;
+        --text-main: #e0e7ff;
+        --text-muted: #a5b4fc;
+        --primary-400: #a78bfa;
+        --primary-500: #8b5cf6;
+        --primary-600: #7c3aed;
+        --primary-900: #4c1d95;
+      }
+
+      body.theme-ocean {
+        --bg-page: #083344; /* cyan-950 */
+        --bg-surface: #164e63; /* cyan-900 */
+        --bg-surface-hover: #155e75; /* cyan-800 */
+        --border-color: #0e7490;
+        --text-main: #ecfeff;
+        --text-muted: #67e8f9;
+        --primary-400: #22d3ee;
+        --primary-500: #06b6d4;
+        --primary-600: #0891b2;
+        --primary-900: #164e63;
+      }
+
+      body.theme-spring {
+        --bg-page: #f0fdf4; /* emerald-50 */
+        --bg-surface: #ffffff;
+        --bg-surface-hover: #dcfce7;
+        --border-color: #bbf7d0;
+        --text-main: #064e3b;
+        --text-muted: #059669;
+        --primary-400: #34d399;
+        --primary-500: #10b981;
+        --primary-600: #059669;
+        --primary-900: #ecfdf5;
+      }
+
+      body { font-family: 'Inter', sans-serif; background-color: var(--bg-page); color: var(--text-main); transition: background-color 0.3s, color 0.3s; }
+      .font-serif { font-family: 'Merriweather', serif; }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-surface); 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-color); 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-600); 
+      }
+      .editor-content:empty:before {
+        content: attr(data-placeholder);
+        color: var(--text-muted);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "file-saver": "https://aistudiocdn.com/file-saver@^2.0.5",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="overflow-hidden">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
